@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.order-card{
+    max-width:600px;
+    margin:auto;
+    margin-top:50px;
+    border:none;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.order-header{
+    background:#d63384;
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-radius:25px 25px 0 0;
+}
+
+.btn-florea{
+    background:#d63384;
+    border:none;
+    border-radius:30px;
+    padding:12px 30px;
+}
+
+.btn-florea:hover{
+    background:#b02a6f;
+}
+</style>
+
+<div class="container">
+
+    <div class="card order-card">
+
+        <div class="order-header">
+            <h2>🌹 Rosevelle Order Form</h2>
+            <p>Elegance in Every Petal</p>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label class="fw-bold">First Name</label>
+                {{ ordersform.firstname }}
+
+                <br><br>
+
+                <label class="fw-bold">Last Name</label>
+                {{ ordersform.lastname }}
+
+                <br><br>
+
+                <label class="fw-bold">Phone Number</label>
+                {{ ordersform.phone_number }}
+
+                <input type="hidden"
+                       name="productname"
+                       value="{{ orderedproducts }}">
+
+                <br><br>
+
+                <button type="submit"
+                        class="btn btn-florea text-white w-100">
+                    Place Order 🌸
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

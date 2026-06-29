@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body{
+        background: linear-gradient(to right, #fff7f9, #fffdfd);
+    }
+
+    .hero{
+        text-align:center;
+        padding:60px 20px;
+    }
+
+    .hero h1{
+        font-size:55px;
+        font-weight:700;
+        color:#d63384;
+    }
+
+    .hero p{
+        font-size:20px;
+        color:#6c757d;
+    }
+
+    .product-card{
+        border:none;
+        border-radius:20px;
+        overflow:hidden;
+        transition:0.4s;
+        box-shadow:0 8px 25px rgba(0,0,0,0.08);
+        height:100%;
+    }
+
+    .product-card:hover{
+        transform:translateY(-10px);
+        box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .product-img{
+        height:280px;
+        width:100%;
+        object-fit:cover;
+    }
+
+    .price{
+        color:#d63384;
+        font-size:22px;
+        font-weight:bold;
+    }
+
+    .btn-flower{
+        background:#d63384;
+        border:none;
+        border-radius:30px;
+        padding:10px 20px;
+    }
+
+    .btn-flower:hover{
+        background:#b02a6f;
+    }
+</style>
+
+<div class="hero">
+    <h1>🌸 Rosevelle</h1>
+    <p>Luxury Flowers for Every Special Moment</p>
+</div>
+
+<div class="container">
+    <div class="row g-4">
+
+        {% for product in products %}
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card product-card">
+
+                <img src="{{ product.image_URL.0 }}"
+                     class="product-img"
+                     alt="{{ product.name }}">
+
+                <div class="card-body">
+
+                    <h4>{{ product.name }}</h4>
+
+                    <p class="price">
+                        ${{ product.price }}
+                    </p>
+
+                    <p class="text-muted">
+                        {{ product.description|truncatewords:10 }}
+                    </p>
+
+                    <a href="{% url 'productDetail' product.products_id %}"
+                       class="btn btn-flower text-white">
+                        View Bouquet
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+<div class="text-center mt-5 mb-4">
+
+</div>
+
+{% endblock %}
